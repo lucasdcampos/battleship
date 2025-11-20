@@ -1,0 +1,37 @@
+.card {
+  width: 96px;
+  height: 132px;
+  background-color: #f0e6d2; /* Cor de pergaminho/carta */
+  border: 2px solid #8b5a2b; /* Borda marrom, como o deck */
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Espaça a imagem e o título */
+  align-items: center;
+  padding: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-align: center;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+  z-index: 10; /* Garante que a carta ampliada fique sobre as outras */
+}
+
+.cardImage {
+  width: 100%;
+  height: 70%; /* Ocupa a maior parte do topo */
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cardTitle {
+  font-size: 14px;
+  color: #3c2f2f;
+  margin: 0;
+  font-weight: bold;
+}

@@ -1,0 +1,295 @@
+.playContainer {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-evenly;
+    gap: 40px;
+    padding: 10px 20px 20px 20px;
+    width: 100%;
+    height: calc(100vh - 80px); /* Altura total da viewport menos a altura do Header */
+    overflow-y: auto; /* Habilita a rolagem vertical quando o conteúdo transborda */
+    box-sizing: border-box;
+}
+
+.mainGameArea {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 40px;
+}
+
+.placementTimerContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: -32px; /* Remove o espaçamento para o conteúdo abaixo */
+}
+
+.placementTimerLabel {
+  color: var(--font-color, #f0f0f0);
+  font-size: 1.1em;
+  font-weight: bold;
+}
+
+.gameStatusContainer {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    align-items: center;
+    margin-bottom: -32px; /* Reduz o espaço entre este contêiner e os tabuleiros abaixo */
+}
+
+.boardsContainer {
+    display: flex;
+    gap: 40px;
+}
+
+.boardWrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative; /* Necessário para o posicionamento absoluto da camada */
+    gap: 20px;
+}
+
+.buttonContainer {
+    display: flex;
+    gap: 32px; /* Ajusta o espaçamento entre os botões */
+    width: 360px; /* Define a largura total igual à do tabuleiro */
+    box-sizing: border-box; /* Garante que o padding não afete a largura total */
+}
+
+.randomizeButton {
+    flex: 1; /* Permite que o botão cresça para preencher o espaço */
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #036d9e;
+    color: #FFF;
+    text-align: center; /* Centraliza o texto no botão */
+}
+
+.confirmButton {
+    flex: 1; /* Permite que o botão cresça para preencher o espaço */
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+    border-radius: 5px;
+    border: none;
+    background-color: #2ecc71; /* Verde */
+    color: white;
+    text-align: center; /* Centraliza o texto no botão */
+}
+
+/* Estiliza a barra de rolagem */
+.playContainer::-webkit-scrollbar {
+    width: 8px;
+}
+
+.playContainer::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.playContainer::-webkit-scrollbar-thumb {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 10px;
+}
+
+.playContainer {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.3) transparent;
+}
+
+.deckContainer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+}
+
+/* Estilos para o Popup Pós-Jogo */
+.postGamePopupOverlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000; /* Garante que fique acima de tudo */
+}
+
+.postGamePopup {
+  background-color: var(--secondary-color);
+  padding: 30px 40px;
+  border-radius: 10px;
+  border: 3px solid var(--tertiary-color);
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+  text-align: center;
+  color: var(--font-color);
+}
+
+.postGamePopup h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  font-size: 1.8em;
+  color: var(--tertiary-color);
+}
+
+.postGameButtons {
+  display: flex;
+  min-width: 360px;
+  gap: 20px;
+}
+
+.opponentInfoContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch; /* Altera de 'center' para 'stretch' */
+  gap: 16px; /* Adiciona o espaçamento de 32px entre o placar e o card */
+  width: 250px; /* Define uma largura para o contêiner */
+}
+
+.playerInfoContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  width: 250px;
+}
+
+.bottomControlsContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; /* Mantém um espaço entre o EmojiBox e o Deck */
+  margin-top: -32px; /* Anula parte do gap do contêiner pai */
+}
+
+.gameDeckContainer {
+  transform: scale(0.9); /* Reduz o tamanho do deck em 10% */
+  margin-top: -16px;
+}
+
+/* Lobby ------------------------------------------------------------ */
+
+.lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 40px 20px;
+  gap: 30px;
+  width: 100%;
+  height: calc(100vh - 80px);
+  overflow-y: auto;
+  color: var(--font-color);
+}
+
+.playerList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px;
+  background-color: var(--secondary-color);
+  border: 2px solid var(--tertiary-color);
+  border-radius: 8px;
+  min-width: 260px;
+  text-align: center;
+}
+
+/* Waiting (ship placement) ---------------------------------------- */
+
+.waiting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(100vh - 80px);
+  color: var(--font-color);
+  font-size: 1.6em;
+  gap: 20px;
+}
+
+/* Finished ---------------------------------------------------------- */
+
+.finished {
+  text-align: center;
+  margin-top: 40px;
+  color: #fff;
+}
+
+.resultCard {
+  background-color: rgba(0,0,0,0.45);
+  padding: 22px;
+  margin: 20px auto;
+  width: 360px;
+  border-radius: 12px;
+  border: 2px solid #1ea3ff;
+}
+
+.randomMessage {
+  font-size: 1.1rem;
+  margin-top: 10px;
+  font-weight: bold;
+  color: #ffe36e;
+}
+
+.backLobbyButton {
+  margin-top: 20px;
+  padding: 10px 18px;
+  background: #1ea3ff;
+  border: none;
+  color: #fff;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+}
+
+.backLobbyButton:hover {
+  background: #1786d3;
+}
+
+.divider {
+  margin: 12px 0;
+  border: 0;
+  border-bottom: 1px solid rgba(255,255,255,0.3);
+}
+
+.stats {
+  margin-top: 10px;
+  text-align: center;
+}
+
+.stats h4 {
+  margin-bottom: 6px;
+  color: #1ea3ff;
+  font-size: 1.1rem;
+  font-weight: bold;
+}
+
+.statsRow {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: 15px;
+  gap: 20px;
+}
+
+.statsBox {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.statsBox h4 {
+  margin-bottom: 8px;
+}

@@ -1,0 +1,302 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px;
+  gap: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- Saldo --- */
+.FC_Container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 1.3rem;
+  font-weight: bold;
+  background: rgba(0, 30, 60, 0.4);
+  padding: 4px 15px;
+  border-radius: 50px;
+  border: 2px solid var(--tertiary-color);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* --- Comprar Moedas --- */
+.CoinPacks {
+  width: 100%;
+  text-align: center;
+  padding: 8px 0;
+}
+
+.CoinPacks h2 {
+  font-size: 0.95rem;
+  margin: 0 0 8px;
+  color: #bbb;
+  font-weight: 500;
+}
+
+.PackList {
+  display: flex;
+  justify-content: center;
+  gap: 8px; 
+  flex-wrap: wrap;
+}
+
+.PackCard {
+  background: rgba(20, 40, 70, 0.7);
+  border: 1px solid var(--secondary-color);
+  padding: 8px 10px; 
+  border-radius: 8px; 
+  width: 100px; 
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.PackCard:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.PackCard h3 {
+  margin: 0;
+  font-size: 0.95rem; 
+  color: var(--tertiary-color);
+  font-weight: bold;
+}
+
+.PackCard p {
+  margin: 4px 0 6px;
+  font-size: 0.8rem; 
+  color: #ddd;
+}
+
+.PackCard button {
+  background: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 4px 8px; 
+  cursor: pointer;
+  width: 100%;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 0.75rem; 
+}
+
+/* --- Tabs --- */
+.Nav_Buttons_Container {
+  width: 100%;
+  max-width: 720px;
+}
+
+.Nav_Buttons_Container ul {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.Nav_Buttons_Container li {
+  background: rgba(35, 55, 95, 0.8);
+  padding: 8px 16px;
+  border-radius: 30px;
+  min-width: 90px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #e0e0e0;
+}
+
+.Nav_Buttons_Container li:hover {
+  background: rgba(50, 90, 150, 0.9);
+}
+
+.Nav_Buttons_Container li[aria-selected="true"] {
+  background: rgba(0, 130, 220, 0.9);
+  border: 2px solid var(--tertiary-color);
+  color: white;
+  box-shadow: 0 0 0 2px rgba(0, 200, 255, 0.2);
+}
+
+/* --- Carrossel --- */
+.Carousel_Container {
+  position: relative;
+  width: 100%;
+  max-width: 960px;
+}
+
+.Carousel_Wrapper {
+  display: flex;
+  gap: 12px; 
+  padding: 4px 16px; 
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.Carousel_Wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.Card_Wrapper {
+  position: relative; 
+  flex: 0 0 auto;
+  width: 200px;
+  min-width: 200px;
+  max-width: 200px;
+  transition: transform 0.25s ease;
+}
+
+.Card_Wrapper:hover:not(.ownedCard) {
+  transform: translateY(-6px);
+}
+
+/* Botões de navegação */
+.Carousel_Button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0, 20, 40, 0.7);
+  color: white;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.Carousel_Button:hover {
+  background: rgba(0, 120, 200, 0.9);
+  transform: translateY(-50%) scale(1.1);
+}
+
+.Carousel_Button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+  transform: translateY(-50%);
+}
+
+.Carousel_Button.prev {
+  left: -12px;
+}
+
+.Carousel_Button.next {
+  right: -12px;
+}
+
+/* Card Wrapper */
+.Card_Wrapper {
+  flex: 0 0 auto; 
+  width: 210px; 
+  min-width: 210px; 
+  max-width: 210px;
+  transition: transform 0.25s ease;
+}
+
+.Card_Wrapper:hover:not(.ownedCard) {
+  transform: translateY(-6px);
+}
+
+/* Owned */
+.ownedCard {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.ownedCard .Card_Wrapper:hover {
+  transform: none;
+}
+
+.ownedTag {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: var(--tertiary-color);
+  color: #000;
+  padding: 3px 10px;
+  font-weight: bold;
+  border-radius: 20px;
+  font-size: 0.7rem;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.ownedTag::before {
+  content: "✓";
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+  .Card_Wrapper {
+    width: 180px;
+    min-width: 180px;
+  }
+
+  .Carousel_Button {
+    width: 32px;
+    height: 32px;
+    font-size: 1rem;
+  }
+
+  .Carousel_Button.prev { left: 0; }
+  .Carousel_Button.next { right: 0; }
+
+  .PackCard { width: 100px; }
+}
+
+@media (max-width: 480px) {
+  .Card_Wrapper {
+    width: 150px;
+    min-width: 150px;
+  }
+
+  .Nav_Buttons_Container li { min-width: 80px; padding: 6px 12px; font-size: 0.85rem; }
+}
+
+/* Submenus das Skins */
+.SkinTabs {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  margin-top: -10px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.SkinTab {
+  background: rgba(35, 55, 95, 0.8);
+  padding: 5px 14px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ddd;
+  transition: all 0.2s ease;
+}
+
+.SkinTab:hover {
+  background: rgba(50, 90, 150, 0.9);
+  transform: translateY(-2px);
+}
+
+.activeSkinTab {
+  background: rgba(0, 130, 220, 0.9);
+  border: 2px solid var(--tertiary-color);
+  color: white;
+  box-shadow: 0 0 8px rgba(0, 200, 255, 0.3);
+}
